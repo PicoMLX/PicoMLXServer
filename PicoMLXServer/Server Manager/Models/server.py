@@ -1,5 +1,6 @@
+#!/usr/bin/env python3
 import sys
-from mlxserver import MLXServer
+import subprocess
 
 # Default model name
 default_model = "mlx-community/Nous-Hermes-2-Mistral-7B-DPO-4bit-MLX"
@@ -21,5 +22,11 @@ if len(sys.argv) > 1:
         else:
             print("Invalid argument. Please use the format 'model=model_name' or 'port=port_number'.")
 
-# Initialize the MLXServer with the specified or default model and port
-server = MLXServer(model=model_name, port=int(port))
+# Run the MLX-LM built-in server
+# The server provides OpenAI-compatible endpoints
+subprocess.run([
+    sys.executable, "-m", "mlx_lm", "server",
+    "--model", model_name,
+    "--port", str(port),
+    "--host", "127.0.0.1"
+])

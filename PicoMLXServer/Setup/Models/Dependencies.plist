@@ -106,31 +106,31 @@
 				<key>outdatedCommand</key>
 				<string></string>
 				<key>comment</key>
-				<string>MLX installed using conda-forge</string>
+				<string>MLX Language Model library with built-in server support</string>
 				<key>url</key>
-				<string>https://ml-explore.github.io/mlx/build/html/install.html</string>
+				<string>https://github.com/ml-explore/mlx-lm</string>
 				<key>required</key>
 				<true/>
 			</dict>
 			<dict>
 				<key>name</key>
-				<string>mlxserver</string>
+				<string>mlx-lm</string>
 				<key>versionCommand</key>
 				<string>test</string>
 				<key>versionCommands</key>
 				<array>
 					<string>conda activate pico</string>
-					<string>pip show mlxserver</string>
+					<string>pip show mlx-lm</string>
 					<string>conda deactivate</string>
 				</array>
 				<key>minimumVersionRequired</key>
-				<string>0.1.14</string>
+				<string>0.29.0</string>
 				<key>versionRegex</key>
 				<string>(?&lt;=Version: )[\d.]+</string>
 				<key>installCommands</key>
 				<array>
 					<string>conda activate pico</string>
-					<string>pip install mlxserver</string>
+					<string>pip install mlx-lm</string>
 					<string>conda deactivate</string>
 				</array>
 				<key>isInstalledCommand</key>
@@ -138,7 +138,7 @@
 				<key>updateCommands</key>
 				<array>
 					<string>conda activate pico</string>
-					<string>conda update --yes mlx</string>
+					<string>pip install --upgrade mlx-lm</string>
 					<string>conda deactivate</string>
 				</array>
 				<key>outdatedCommand</key>
@@ -256,7 +256,7 @@
 				<string>mlxserver</string>
 				<key>versionCommands</key>
 				<array>
-					<string>pip show mlxserver</string>
+					<string>pip show mlx-lm</string>
 				</array>
 				<key>versionRegex</key>
 				<string>(?&lt;=Version: )[\d.]+</string>
@@ -264,22 +264,22 @@
 				<string>0.1.14</string>
 				<key>installCommands</key>
 				<array>
-					<string>python3 pip install mlxserver</string>
+					<string>pip install mlx-lm</string>
 				</array>
 				<key>isInstalledCommand</key>
 				<string></string>
 				<key>updateCommands</key>
 				<array>
-					<string>pip install mlxserver --upgrade</string>
+					<string>pip install mlx-lm --upgrade</string>
 				</array>
 				<key>outdatedCommands</key>
 				<array>
-					<string>pip list --outdated | grep mlxserver</string>
+					<string>pip list --outdated | grep mlx-lm</string>
 				</array>
 				<key>comment</key>
-				<string>MLX Server</string>
+				<string>MLX Language Model library with built-in server support</string>
 				<key>url</key>
-				<string>https://www.mlxserver.com/</string>
+				<string>https://github.com/ml-explore/mlx-lm</string>
 				<key>required</key>
 				<true/>
 			</dict>
