@@ -50,8 +50,17 @@ while getopts ":p:d:vh" opt; do
 done
 shift $(( OPTIND - 1 ))
 
-# Ensure the Conda initializer in the initializer script is executed
-source ~/.bash_profile
+# Initialize Conda if available, without sourcing full shell configs
+# This avoids issues with Oh My Zsh and other shell-specific configs
+if [ -f "$HOME/miniforge3/etc/profile.d/conda.sh" ]; then
+    source "$HOME/miniforge3/etc/profile.d/conda.sh"
+elif [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
+    source "$HOME/miniconda3/etc/profile.d/conda.sh"
+elif [ -f "$HOME/anaconda3/etc/profile.d/conda.sh" ]; then
+    source "$HOME/anaconda3/etc/profile.d/conda.sh"
+elif [ -f "/opt/homebrew/Caskroom/miniforge/base/etc/profile.d/conda.sh" ]; then
+    source "/opt/homebrew/Caskroom/miniforge/base/etc/profile.d/conda.sh"
+fi
 
 # 1. Exit when mandatory directory argument is not present
 if ! $dflag
