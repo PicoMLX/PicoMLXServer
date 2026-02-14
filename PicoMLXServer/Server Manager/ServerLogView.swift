@@ -12,6 +12,7 @@ struct ServerLogView: View {
     @Environment(ServerController.self) private var serverController: ServerController
     
     @State var server: Server?
+    @State private var scrollTask: Task<Void, Never>?
     
     let serverUUID: UUID?
     
@@ -31,7 +32,14 @@ struct ServerLogView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .multilineTextAlignment(.leading)
                         .onChange(of: server.log) { _, _ in
-                            proxy.scrollTo("textID", anchor: .bottom)
+                            // Cancel previous scroll task to debounce rapid updates
+                            scrollTask?.cancel()
+                            scrollTask = Task {
+                                // Small delay to batch rapid log updates
+                                try? await Task.sleep(for: .milliseconds(50))
+                                guard !Task.isCancelled else { return }
+                                proxy.scrollTo("textID", anchor: .bottom)
+                            }
                         }
                         .textSelection(.enabled)
                 } else {
